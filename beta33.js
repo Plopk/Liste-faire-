@@ -1,0 +1,19 @@
+/* Le Deck bêta 33 : palette acier unique, fin de journée sans animation, déchirure, aspiration vers les XP, cloche, rounds. */
+(()=>{
+const ACIER={classic:'#5d666b',recurring:'#5d666b',major:'#a8262b',action:'#b08d4a',neutral:'#1b1d1f',danger:'#a8262b'};
+function paintAcier(){const b=document.body;b.dataset.buttonPalette='acier';for(const [k,v] of Object.entries(ACIER))b.style.setProperty('--b28-'+k,v);document.querySelector('.palette28')?.remove()}
+const render33=render;render=function(){render33();paintAcier()};paintAcier();
+
+const dayTotals=()=>{const t={};for(const h of s.history)t[h.date]=(t[h.date]||0)+h.xp;return t};
+function rounds33(){const t=dayTotals(),keys=Object.keys(t).sort(),today=day();if(!keys.length)return[];const out=[];const d=new Date(keys[0]+'T12:00:00');for(;;){const k=d.toLocaleDateString('sv-SE');if(k>=today)break;out.push({date:k,win:(t[k]||0)>=s.settings.goal});d.setDate(d.getDate()+1)}return out}
+function addRounds33(){const list=rounds33(),won=list.filter(x=>x.win).length,lost=list.length-won;$('main').insertAdjacentHTML('beforeend',`<section class="rounds33"><h3>Journées</h3><p>Journée ${list.length+1} · ${won} gagnées · ${lost} perdues</p><div class="rounds33-row">${list.slice(-7).map(x=>`<i class="${x.win?'won':'lost'}" title="${x.date} : ${x.win?'objectif atteint':'objectif manqué'}"></i>`).join('')}<i class="pending33" title="Aujourd’hui : en cours"></i></div></section>`)}
+const stats33=stats;stats=function(tab){stats33(tab);if(tab==='today')addRounds33()};
+
+function bell33(){if(!s.settings.effects||!s.settings.ev)return;try{audio().then(()=>{const t=ac.currentTime,v=s.settings.ev/100;[[523.25,1.6,.16],[1046.5,1.1,.07],[1569.8,.7,.03]].forEach(([f,d,g])=>{const o=ac.createOscillator(),n=ac.createGain();o.type='sine';o.frequency.value=f;n.gain.setValueAtTime(Math.max(.0001,v*g),t);n.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(n).connect(ac.destination);o.start(t);o.stop(t+d)})}).catch(()=>{})}catch{}}
+
+function aspire33(el){return new Promise(res=>{const target=document.querySelector('.home-stats b')||document.getElementById('stats');if(!el||!target||!DeckMotion.enabled()){res();return}const a=el.getBoundingClientRect(),b=target.getBoundingClientRect(),dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);const an=el.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.06)`,opacity:0}],{duration:650,easing:'cubic-bezier(.55,0,.9,.5)',fill:'forwards'});an.onfinish=res;an.oncancel=res})}
+
+celebrate=function(m,h,before=[]){currentCard=null;duck();bell33();show(paper(m,`<div><h2>${esc(m.title)}</h2>${artImg(h)}<strong>+${h.xp} XP</strong></div>`)+'<button class="wide" id="close">Continuer</button>');const unlocked=s.missions.filter(x=>before.includes(x.id)&&!locked(x));$('close').onclick=async()=>{$('close').disabled=true;await aspire33($('modal').querySelector('.mission'));unlockNext(unlocked,()=>afterReward(m))}};
+
+pixels=function(el){return new Promise(res=>{if(!el||!DeckMotion.enabled()){res();return}const r=el.getBoundingClientRect(),root=$('modal');el.style.opacity='0';const zig='polygon(0 0,54% 0,49% 22%,53% 40%,45% 62%,50% 80%,46% 100%,0 100%)',zigR='polygon(54% 0,100% 0,100% 100%,46% 100%,50% 80%,45% 62%,53% 40%,49% 22%)';const piece=(clip,dx,rot)=>{const c=el.cloneNode(true);c.removeAttribute('id');c.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;opacity:1;clip-path:${clip};pointer-events:none;z-index:9`;root.append(c);return c.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx}px,260px) rotate(${rot}deg)`,opacity:0}],{duration:460,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}).finished.then(()=>c.remove())};Promise.all([piece(zig,-34,-9),piece(zigR,34,10)]).then(res)})};
+})();

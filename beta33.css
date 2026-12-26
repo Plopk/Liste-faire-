@@ -1,0 +1,11 @@
+/* Le Deck bêta 33 : palette acier unique, fond image, rounds. */
+body[data-theme=custom],body[data-theme=custom].fallback27{--ui-panel:#1b1d1f;--ui-inset:#121314;--ui-edge:#5d666b;--ui-blue:#5d666b;--ui-green:#5d666b;--ui-red:#a8262b;--ui-orange:#b08d4a;--ui-text:#ece8dd}
+body[data-theme=custom],body[data-theme=custom].fallback27{background:linear-gradient(rgba(18,19,20,.8),rgba(18,19,20,.8)),url('fond-gymnase.jpg') center/cover fixed,#121314!important}
+.rounds33{margin-top:18px}
+.rounds33 h3{margin:0 0 4px;font-size:16px;font-weight:500}
+.rounds33 p{margin:0 0 8px;color:#c9c4b6;font-size:13px}
+.rounds33-row{display:flex;gap:6px}
+.rounds33-row i{flex:1;height:26px;border-radius:4px;background:#5d666b}
+.rounds33-row i.won{background:#b08d4a}
+.rounds33-row i.lost{background:#a8262b}
+.rounds33-row i.pending33{background:transparent;border:2px dashed #5d666b}

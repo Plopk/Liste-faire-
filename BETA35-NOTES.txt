@@ -1,0 +1,15 @@
+Le Deck — bêta 35
+
+Changements
+- Musique retirée : plus de réglage, plus de piste de fond. Les fichiers music*.wav restent dans le dossier mais ne sont plus chargés.
+- Sons : les jingles de réussite et de palier deviennent une cloche de ring (deux coups) ; les petits signaux deviennent un tick de tableau de score ; le clic sur une pile urgente joue un gong synthétique.
+- Les sons de carte (fan, slide, deal, place, flip, tear) ne changent pas.
+- Carte : symboles de jeu vectoriels (♣ ♦ ♥ ♠), gong à la place de la flamme, catégorie « Fond » supprimée (une carte de chantier s'affiche « CHANTIER »), pénibilité remplacée par quatre ronds, ornements de bandage aux coins, titre en Anton, XP en chiffres monospace.
+- Accueil : gong sur la catégorie urgente, flamme et fond de feu retirés, fond à points LED (proposition 6).
+- Bouton « Célébrer la journée » : absent de cette version (non trouvé dans le code).
+- Version affichée : bêta 35. Cache : deck-beta35.
+
+Limites connues
+- Les illustrations des cartes restent les images pixel d'origine (art-*.png) : elles n'ont pas été remplacées.
+- Les sons n'ont pas été écoutés ; seule leur exécution sans erreur a été vérifiée.
+- Le test navigateur a été fait sur Chrome (Linux) en mode mobile simulé, pas sur iPhone.

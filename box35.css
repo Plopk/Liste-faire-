@@ -1,0 +1,43 @@
+/* Le Deck bêta 35 — habillage final : fond à points LED, cartes vectorielles, typographie boxe. */
+@font-face{font-family:'Anton35';src:url(Anton-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--b35-ivoire:#f3ecd9;--b35-encre:#1b1d1f;--b35-acier:#5d666b;--b35-rouge:#a8262b;--b35-or:#b08d4a;--b35-craie:#ece8dd}
+
+/* fond : points LED sur noir charbon, plus d'image de gymnase */
+body,body[data-theme=custom],body[data-theme=custom].fallback27{background:#0e0f10 radial-gradient(circle,#2a2e31 1.6px,transparent 2px) 0 0/12px 12px !important}
+#bg23,body>canvas,.flames17,canvas.fire20,.emberFallback27{display:none !important}
+
+/* carte */
+.mission.box35card{display:block !important;position:relative;width:240px;height:336px;max-width:100%;max-height:none;margin:15px auto !important;padding:0;border:0;border-radius:14px;overflow:hidden;isolation:isolate;box-shadow:0 2px 0 var(--b35-encre),0 8px 16px rgba(0,0,0,.55) !important;clip-path:none !important;color:var(--b35-encre);background:none !important}
+.box35card::before,.box35card::after{content:none !important}
+.box35card .b35-face{position:absolute;inset:0;border-radius:14px}
+.box35card .b35-frame{position:absolute;inset:0;border:2px solid var(--b35-acier);border-radius:14px;pointer-events:none;z-index:6}
+.box35card .b35-frame::after{content:"";position:absolute;inset:3px;border:1px solid rgba(27,29,31,.4);border-radius:10px}
+.box35card .b35-band{position:absolute;top:0;left:0;right:0;height:34px;background:var(--b35-rouge);z-index:1}
+.box35card .b35-cat{position:absolute;top:9px;left:44px;right:44px;text-align:center;font-family:'Anton35',Impact,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;z-index:4}
+.box35card.urg35 .b35-cat{color:var(--b35-craie)}
+.box35card .b35-suit{position:absolute;width:22px;height:22px;z-index:4}
+.box35card .b35-suit.tl{top:40px;left:12px}
+.box35card .b35-suit.br{bottom:12px;right:12px;transform:rotate(180deg)}
+.box35card .b35-tape{position:absolute;width:30px;height:30px;z-index:4}
+.box35card .b35-tape.tr{top:6px;right:6px}
+.box35card .b35-tape.bl{bottom:6px;left:6px}
+.box35card .b35-art{position:absolute;top:48px;left:14px;right:14px;height:132px;border-radius:6px;background:linear-gradient(180deg,#e7dcc2,#d9ccaf);border:1px solid rgba(27,29,31,.25);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:2}
+.box35card .b35-art img{max-width:100%;max-height:100%}
+.box35card .b35-title{position:absolute;top:188px;left:14px;right:14px;margin:0;text-align:center;font-family:'Anton35',Impact,sans-serif;font-weight:400;font-size:19px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;z-index:4}
+.box35card .b35-pts{position:absolute;top:234px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:4}
+.box35card .b35-pts i{width:14px;height:14px;border-radius:50%;border:2px solid var(--b35-encre)}
+.box35card .b35-pts i.on{background:var(--b35-encre)}
+.box35card .b35-xp{position:absolute;left:0;right:0;bottom:10px;text-align:center;z-index:4}
+.box35card .b35-xp b{display:block;font-family:"Courier New",Consolas,monospace;font-size:32px;line-height:1;font-weight:700}
+.box35card .b35-xp small{font-family:'Anton35',Impact,sans-serif;font-size:12px;letter-spacing:.2em;color:#4a4238}
+.box35card .b35-sheen{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:14px}
+.box35card[data-kind=permanent] .b35-sheen{background:linear-gradient(115deg,transparent 42%,rgba(138,148,154,.55) 46%,transparent 52%);background-size:300% 100%;animation:b35sheen 4s linear infinite}
+.box35card[data-kind=major] .b35-sheen{background:linear-gradient(125deg,transparent 40%,rgba(230,200,122,.6) 44%,transparent 50%)}
+@keyframes b35sheen{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.box35card.urg35 .b35-frame{border-color:var(--b35-rouge)}
+.box35card .b35-lock{position:absolute;inset:0;z-index:7;background:rgba(18,19,20,.55);display:flex;align-items:center;justify-content:center;color:var(--b35-craie);font-family:'Anton35',Impact,sans-serif;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+
+/* gong sur les piles urgentes */
+.b35-gong{position:absolute;right:-4px;top:-4px;width:30px;height:30px;color:var(--b35-rouge);pointer-events:none;z-index:9}
+.category23.urgent23 .b35-gong{position:static;width:20px;height:20px;margin-right:6px;color:#f3ecd9;flex:none}
+.ember27{display:none !important}
